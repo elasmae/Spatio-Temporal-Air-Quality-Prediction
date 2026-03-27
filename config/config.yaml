@@ -1,0 +1,27 @@
+project:
+  name: Spatio-Temporal-Air-Quality-Prediction
+  random_seed: 42
+
+data:
+  uci_zip_url: "https://archive.ics.uci.edu/static/public/501/beijing%2Bmulti%2Bsite%2Bair%2Bquality%2Bdata.zip"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  output_full_csv: "data/processed/beijing_air_quality_full.csv"
+  output_daily_csv: "data/processed/beijing_air_quality_daily.csv"
+
+modeling:
+  target: "PM2.5"
+  aggregate_daily: true
+  train_end_date: "2016-06-30"
+  valid_end_date: "2016-10-31"
+  test_end_date: "2017-02-28"
+  min_rows_per_station: 300
+  bayesian_sample_rows: 5000
+  posterior_draws: 1000
+  posterior_tune: 1000
+  posterior_chains: 2
+  posterior_target_accept: 0.9
+
+outputs:
+  metrics_dir: "results"
+  plots_dir: "results"
